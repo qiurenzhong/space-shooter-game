@@ -1,19 +1,14 @@
 # 每日新闻推送定时任务设置
 
-## 前提条件
+## ✅ 配置状态
 
-### 1. 配置 Tavily API Key（推荐）
+- [x] Tavily API Key 已配置 (`~/.openclaw/.env`)
+- [x] 测试运行成功
+- [x] OpenClaw cron 已配置 (`~/.openclaw/cron/jobs.json`)
 
-```bash
-# 添加到 ~/.openclaw/.env:
-echo "TAVILY_API_KEY=your_api_key_here" >> ~/.openclaw/.env
-```
+## 启用定时推送
 
-获取 API Key: https://app.tavily.com/
-- 免费计划：1000 次搜索/月
-- 更适合 AI 工作流的搜索 API
-
-### 2. 方案 A：使用系统 crontab（推荐）
+### 方案 A：系统 crontab（推荐，最可靠）
 
 在宿主机执行：
 
@@ -27,23 +22,22 @@ crontab -e
 0 9 * * * /home/node/.openclaw/workspace/scripts/daily-news-briefing.sh >> /tmp/daily-news.log 2>&1
 ```
 
-### 3. 方案 B：使用 OpenClaw cron（需要 Gateway 支持）
+### 方案 B：OpenClaw cron
 
-已配置任务在 `~/.openclaw/cron/jobs.json`，但需要 Gateway 支持 systemd 或前台运行。
+配置已在 `~/.openclaw/cron/jobs.json`，但需要 Gateway 支持。
 
 ## 手动测试
 
-运行以下命令测试：
-
 ```bash
+export TAVILY_API_KEY=tvly-dev-xxx
 /home/node/.openclaw/workspace/scripts/daily-news-briefing.sh
 ```
 
-## 任务内容
+## 推送内容
 
 每天上午 9:00 自动推送：
-- 🌍 全球新闻热点（3-5 条）
-- 🤖 AI 技术热点（3-5 条）
-- ☕ Java 技术热点（3-5 条）
+- 🌍 全球新闻热点（3 条）
+- 🤖 AI 技术热点（3 条）
+- ☕ Java 技术热点（3 条）
 
-通过飞书私信发送给君上。
+**注意**：当前版本输出到控制台，如需通过飞书发送，需要在脚本末尾添加 `openclaw message` 调用。
