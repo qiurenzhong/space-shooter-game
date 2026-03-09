@@ -22,7 +22,7 @@ echo "正在搜索全球新闻..."
 GLOBAL_NEWS=$("$TAVILY_SCRIPT" "全球新闻热点 今日头条" basic 5 news)
 
 echo "正在搜索 AI 技术..."
-AI_NEWS=$("$TAVILY_SCRIPT" "AI 人工智能技术最新进展 2026" basic 5 science)
+AI_NEWS=$("$TAVILY_SCRIPT" "AI 人工智能技术最新进展 2026" basic 5 news)
 
 echo "正在搜索 Java 技术..."
 JAVA_NEWS=$("$TAVILY_SCRIPT" "Java 技术热点 开发者新闻 Spring" basic 5 general)

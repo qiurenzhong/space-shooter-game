@@ -37,31 +37,34 @@ RESPONSE=$(curl -s -X POST https://api.tavily.com/search \
     \"topic\": \"$TOPIC\"
   }")
 
-# 解析并格式化输出（使用 jq）
-if command -v jq &> /dev/null; then
-    echo ""
-    echo "## 📊 搜索摘要"
-    echo "$RESPONSE" | jq -r '.answer // "无摘要"'
-    echo ""
-    echo "## 📰 搜索结果"
-    echo ""
+# 解析并格式化输出（使用 Python）
+TMPFILE=$(mktemp)
+echo "$RESPONSE" > "$TMPFILE"
+
+if command -v python3 &> /dev/null; then
+    python3 -c "
+import json
+with open('$TMPFILE', 'r') as f:
+    data = json.load(f)
+
+print('\n## 📊 搜索摘要\n')
+print(data.get('answer', '无摘要'))
+print('\n## 📰 搜索结果\n')
+
+for i, result in enumerate(data.get('results', []), 1):
+    title = result.get('title', '无标题')
+    url = result.get('url', '')
+    content = result.get('content', '')
+    domain = url.replace('https://', '').replace('http://', '').split('/')[0]
     
-    COUNT=1
-    echo "$RESPONSE" | jq -c '.results[]' | while read -r RESULT; do
-        TITLE=$(echo "$RESULT" | jq -r '.title')
-        URL=$(echo "$RESULT" | jq -r '.url')
-        CONTENT=$(echo "$RESULT" | jq -r '.content')
-        DOMAIN=$(echo "$RESULT" | jq -r '.url' | sed -E 's|https?://([^/]+).*|\1|')
-        
-        echo "### $COUNT. $TITLE"
-        echo "**来源**: $DOMAIN"
-        echo "**链接**: <$URL>"
-        echo "**摘要**: $CONTENT"
-        echo ""
-        
-        COUNT=$((COUNT + 1))
-    done
+    print(f'### {i}. {title}')
+    print(f'**来源**: {domain}')
+    print(f'**链接**: <{url}>')
+    print(f'**摘要**: {content}\n')
+"
 else
-    # 无 jq 时直接输出原始 JSON
-    echo "$RESPONSE" | jq .
+    # 无 Python 时输出原始 JSON
+    cat "$TMPFILE"
 fi
+
+rm -f "$TMPFILE"
