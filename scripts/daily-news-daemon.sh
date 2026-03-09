@@ -39,8 +39,8 @@ while true; do
         if [ "$LAST_RUN" != "$TODAY" ]; then
             echo "$TODAY" > "$LAST_RUN_FILE"
             
-            # 执行推送
-            "$WORKSPACE/scripts/daily-news-briefing.sh" >> "$LOG_FILE" 2>&1
+            # 执行推送（使用 v2 版本，优先中文）
+            "$WORKSPACE/scripts/daily-news-briefing-v2.sh" >> "$LOG_FILE" 2>&1
             log "推送完成"
         fi
         

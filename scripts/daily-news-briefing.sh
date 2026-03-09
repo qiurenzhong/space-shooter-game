@@ -17,27 +17,55 @@ fi
 
 cd "$WORKSPACE"
 
-# 搜索新闻
+# 搜索新闻（使用中文关键词，优先中文媒体）
 echo "正在搜索全球新闻..."
-GLOBAL_NEWS=$("$TAVILY_SCRIPT" "全球新闻热点 今日头条" basic 5 news)
+GLOBAL_NEWS=$("$TAVILY_SCRIPT" "国际新闻 环球时报 参考消息 新华网" basic 10 news)
 
 echo "正在搜索 AI 技术..."
-AI_NEWS=$("$TAVILY_SCRIPT" "AI 人工智能技术最新进展 2026" basic 5 news)
+AI_NEWS=$("$TAVILY_SCRIPT" "人工智能 大模型 智谱 AI 文心一言 通义千问 2026" basic 10 news)
 
 echo "正在搜索 Java 技术..."
-JAVA_NEWS=$("$TAVILY_SCRIPT" "Java 技术热点 开发者新闻 Spring" basic 5 general)
+JAVA_NEWS=$("$TAVILY_SCRIPT" "Java Spring Boot 后端开发 程序员 技术栈" basic 10 general)
+
+# 提取标题（使用 Python，优先中文，不足则补充英文）
+extract_titles() {
+    echo "$1" | python3 -c "
+import sys
+
+chinese = []
+english = []
+
+for line in sys.stdin:
+    if line.startswith('###'):
+        # 检查是否包含中文
+        has_chinese = any('\u4e00' <= c <= '\u9fff' for c in line)
+        title = line.replace('### ', '').strip()
+        if has_chinese:
+            chinese.append('• ' + title)
+        else:
+            english.append('• ' + title)
+
+# 优先中文，不足则补充英文
+result = chinese[:3]
+if len(result) < 3:
+    result.extend(english[:3-len(result)])
+
+for item in result[:3]:
+    print(item)
+"
+}
 
 # 构建消息
 MESSAGE="📰 **每日技术热点** $(date +%Y-%m-%d)
 
 🌍 **全球新闻**
-$(echo "$GLOBAL_NEWS" | grep -E '^### [0-9]+\.' | head -3 | sed 's/^### /• /')
+$(extract_titles "$GLOBAL_NEWS")
 
 🤖 **AI 技术**
-$(echo "$AI_NEWS" | grep -E '^### [0-9]+\.' | head -3 | sed 's/^### /• /')
+$(extract_titles "$AI_NEWS")
 
 ☕ **Java 技术**
-$(echo "$JAVA_NEWS" | grep -E '^### [0-9]+\.' | head -3 | sed 's/^### /• /')
+$(extract_titles "$JAVA_NEWS")
 
 ---
 _每日自动推送 · 数据来源：Tavily_"
