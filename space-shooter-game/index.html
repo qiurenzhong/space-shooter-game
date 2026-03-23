@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太空射击游戏 - Space Shooter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 游戏主容器 -->
+    <div id="game-container">
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- 游戏 UI 层 -->
+        <div id="game-ui">
+            <!-- 顶部状态栏 -->
+            <div id="status-bar">
+                <div id="score-display">得分：<span id="score">0</span></div>
+                <div id="level-display">等级：<span id="level">1</span></div>
+                <div id="coins-display">金币：<span id="coins">0</span></div>
+            </div>
+            
+            <!-- 左侧武器栏 -->
+            <div id="weapon-panel">
+                <h3>武器系统</h3>
+                <div id="weapon-slots">
+                    <!-- 武器槽位由 JS 动态生成 -->
+                </div>
+                <div id="weapon-hint">按 1-6 切换武器</div>
+            </div>
+            
+            <!-- 右侧生命和护盾 -->
+            <div id="player-stats">
+                <div id="health-bar">
+                    <span>生命：</span>
+                    <div class="bar-container">
+                        <div id="health-fill" class="bar-fill"></div>
+                    </div>
+                    <span id="health-text">100/100</span>
+                </div>
+                <div id="shield-bar">
+                    <span>护盾：</span>
+                    <div class="bar-container">
+                        <div id="shield-fill" class="bar-fill shield"></div>
+                    </div>
+                    <span id="shield-text">关闭</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 开始屏幕 -->
+        <div id="start-screen" class="overlay">
+            <h1>🚀 太空射击</h1>
+            <p class="subtitle">Space Shooter</p>
+            <div class="controls-info">
+                <h3>操作说明</h3>
+                <p>🎮 移动：WASD 或 方向键</p>
+                <p>🔫 射击：空格 或 Enter</p>
+                <p>🔁 切换武器：数字键 1-6</p>
+            </div>
+            <button id="start-btn" class="game-btn">开始游戏</button>
+        </div>
+        
+        <!-- 暂停屏幕 -->
+        <div id="pause-screen" class="overlay hidden">
+            <h2>游戏暂停</h2>
+            <button id="resume-btn" class="game-btn">继续游戏</button>
+            <button id="restart-btn" class="game-btn">重新开始</button>
+        </div>
+        
+        <!-- 游戏结束屏幕 -->
+        <div id="gameover-screen" class="overlay hidden">
+            <h2>游戏结束</h2>
+            <p>最终得分：<span id="final-score">0</span></p>
+            <p>到达等级：<span id="final-level">1</span></p>
+            <button id="gameover-restart-btn" class="game-btn">再来一局</button>
+        </div>
+        
+        <!-- Boss 警告 -->
+        <div id="boss-warning" class="overlay hidden">
+            <h1 class="boss-text">⚠️ 关底 Boss ⚠️</h1>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

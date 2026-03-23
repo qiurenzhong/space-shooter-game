@@ -1,0 +1,11 @@
+[Unit]
+Description=OpenClaw Disk Cleanup
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/node/.openclaw/workspace/scripts/cleanup-disk.sh
+User=root
+
+[Install]
+WantedBy=multi-user.target

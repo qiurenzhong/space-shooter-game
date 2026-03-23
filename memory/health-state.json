@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-03-23T05:13:00Z",
+  "checks": {
+    "disk": {
+      "usage": 52,
+      "threshold": 80,
+      "status": "OK"
+    },
+    "memory": {
+      "usage": 21,
+      "threshold": 80,
+      "status": "OK"
+    },
+    "gateway": {
+      "pid": 26,
+      "status": "running",
+      "signal": "SIGUSR1",
+      "restartReason": "healthcheck"
+    },
+    "channels": {
+      "feishu": {"status": "active"},
+      "weixin": {"status": "active"},
+      "webchat": {"status": "active"}
+    }
+  },
+  "overall": "HEALTHY",
+  "alerts": []
+}

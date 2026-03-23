@@ -6,7 +6,7 @@ _Learn about the person you're helping. Update this as you go._
 - **What to call them:** 君上
 - **Pronouns:** _(optional)_
 - **Timezone:**
-- **Notes:** 用户希望被称呼为"君上"，这是古代对君主的尊称。
+- **Notes:** 用户希望被称呼为"君上"。用户称呼我为"爱卿"，这是更亲近的宫廷称呼方式。
 
 ## Context
 

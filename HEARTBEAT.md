@@ -1,5 +1,33 @@
-# HEARTBEAT.md
+# 心跳检查清单
 
-# Keep this file empty (or with only comments) to skip heartbeat API calls.
+## 周期性检查（每 30 分钟）
 
-# Add tasks below when you want the agent to check something periodically.
+### 1. Git 仓库监控
+- 检查工作区 Git 仓库是否有新提交
+- 查看是否有未推送的变更
+- 如有新动态，记录到 memory 文件
+
+### 2. 系统健康检查
+- 检查磁盘空间（阈值：80%）
+- 检查内存使用率
+- 检查 Gateway 运行状态
+
+### 3. 渠道状态
+- 确认飞书渠道在线
+- 确认微信渠道在线
+- 如有异常，立即通知陛下
+
+### 4. 任务回顾
+- 检查是否有未完成的 cron 任务
+- 回顾过去 30 分钟的操作日志
+- 如有错误或异常，汇总报告
+
+## 通知规则
+
+- **正常状态** → 回复 HEARTBEAT_OK（不打扰陛下）
+- **发现异常** → 立即通知，说明问题和影响
+- **重要事件** → 如 Git 新提交、系统告警，及时汇报
+
+## 静默时段
+
+- 北京时间 23:00-08:00 保持安静，除非紧急告警

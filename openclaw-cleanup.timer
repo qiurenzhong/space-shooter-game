@@ -1,0 +1,10 @@
+[Unit]
+Description=OpenClaw Disk Cleanup Timer
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+Unit=openclaw-cleanup.service
+
+[Install]
+WantedBy=timers.target

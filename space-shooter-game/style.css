@@ -1,0 +1,335 @@
+/* ============================================
+   太空射击游戏 - 样式表
+   Space Shooter Game - Stylesheet
+   ============================================ */
+
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 游戏主容器 */
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    background: linear-gradient(to bottom, #0a0a2e 0%, #1a1a4e 50%, #0a0a2e 100%);
+    border: 3px solid #4a4a8a;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(100, 100, 255, 0.3);
+}
+
+/* 游戏画布 */
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 游戏 UI 层 */
+#game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* 顶部状态栏 */
+#status-bar {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 2px solid #4a4a8a;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#status-bar span {
+    color: #ffd700;
+}
+
+/* 左侧武器面板 */
+#weapon-panel {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #4a4a8a;
+    color: #fff;
+    pointer-events: auto;
+}
+
+#weapon-panel h3 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #ffd700;
+    font-size: 14px;
+}
+
+#weapon-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.weapon-slot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    background: rgba(74, 74, 138, 0.3);
+    border-radius: 5px;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    font-size: 12px;
+}
+
+.weapon-slot.active {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.2);
+}
+
+.weapon-slot.unlocked {
+    border-color: #4a4a8a;
+}
+
+.weapon-slot.locked {
+    opacity: 0.4;
+}
+
+.weapon-key {
+    background: #4a4a8a;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.weapon-name {
+    flex: 1;
+}
+
+.weapon-level {
+    color: #ffd700;
+    font-size: 11px;
+}
+
+#weapon-hint {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #888;
+}
+
+/* 右侧玩家状态 */
+#player-stats {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #4a4a8a;
+    color: #fff;
+    width: 150px;
+}
+
+#health-bar,
+#shield-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+#health-bar:last-child,
+#shield-bar:last-child {
+    margin-bottom: 0;
+}
+
+.bar-container {
+    width: 100%;
+    height: 20px;
+    background: rgba(74, 74, 138, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #4a4a8a;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, #ff4444, #ff6666);
+    width: 100%;
+    transition: width 0.3s;
+    border-radius: 10px;
+}
+
+.bar-fill.shield {
+    background: linear-gradient(to right, #4444ff, #6666ff);
+}
+
+#health-text,
+#shield-text {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa;
+}
+
+/* 覆盖层（开始/暂停/结束屏幕） */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    pointer-events: auto;
+    z-index: 100;
+}
+
+.overlay h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.overlay h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.overlay p {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 24px !important;
+    color: #888;
+    margin-bottom: 30px !important;
+}
+
+.controls-info {
+    background: rgba(74, 74, 138, 0.3);
+    padding: 20px 30px;
+    border-radius: 10px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.controls-info h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.controls-info p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+/* 游戏按钮 */
+.game-btn {
+    background: linear-gradient(to bottom, #4a4a8a, #2a2a5a);
+    color: #fff;
+    border: 2px solid #6a6aaa;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.game-btn:hover {
+    background: linear-gradient(to bottom, #6a6aaa, #4a4a8a);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(100, 100, 255, 0.5);
+}
+
+.game-btn:active {
+    transform: scale(0.98);
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none !important;
+}
+
+/* Boss 警告 */
+#boss-warning {
+    background: rgba(100, 0, 0, 0.9);
+    animation: pulse 0.5s infinite;
+}
+
+.boss-text {
+    font-size: 64px !important;
+    color: #ff4444 !important;
+    animation: shake 0.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-52%) rotate(-2deg); }
+    75% { transform: translateX(-48%) rotate(2deg); }
+}
+
+/* 响应式调整 */
+@media (max-width: 850px) {
+    #game-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+    
+    #status-bar {
+        font-size: 14px;
+        gap: 15px;
+    }
+    
+    #weapon-panel,
+    #player-stats {
+        padding: 10px;
+    }
+}

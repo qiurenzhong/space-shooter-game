@@ -1,0 +1,6 @@
+# OpenClaw 磁盘清理任务
+# 每天凌晨 3 点执行清理
+0 3 * * * /home/node/.openclaw/workspace/scripts/cleanup-disk.sh
+
+# 每周日凌晨 4 点执行深度清理（保留更多日志用于审计）
+0 4 * * 0 /home/node/.openclaw/workspace/scripts/cleanup-disk.sh >> /home/node/.openclaw/workspace/memory/cleanup-weekly.log 2>&1
